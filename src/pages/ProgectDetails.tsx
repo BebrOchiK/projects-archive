@@ -1,20 +1,20 @@
 import { Link, useNavigate, useParams } from "react-router-dom";
 import type { ProjectRecord } from "../types/project";
-import { useState } from "react";
+// import { useState } from "react";
 
 interface ProjectDetailsProps {
     projects: ProjectRecord[],
-    onAddFile: (slug: string, filename: string, sizeKb: number) => void,
-    onRemoveFile: (slug: string, fileId: string) => void;
-    onDeleteProject: (slug: string) => void;
+    // onAddFile: (slug: string, filename: string, sizeKb: number) => void,
+    // onRemoveFile: (slug: string, fileId: string) => void;
+    onDeleteProject: (id: number) => void;
 }
 
-export default function ProjectDetails({projects, onAddFile, onRemoveFile, onDeleteProject} : ProjectDetailsProps) {
+export default function ProjectDetails({projects, /*onAddFile, onRemoveFile,*/ onDeleteProject} : ProjectDetailsProps) {
     const {slug} = useParams();
     const navigate = useNavigate();
 
-    const [filename, setFilename] = useState('');
-    const [sizeKb, setSizeKb] = useState("12");
+    // const [filename, setFilename] = useState('');
+    // const [sizeKb, setSizeKb] = useState("12");
 
     const project = projects.find(p => p.slug === slug);
     if (!project) {
@@ -28,20 +28,20 @@ export default function ProjectDetails({projects, onAddFile, onRemoveFile, onDel
      );
     }
 
-    function handleAdd(e: React.FormEvent) {
-        e.preventDefault();
-        const clean = filename.trim();
-        if (!clean || !project) return;
+    // function handleAdd(e: React.FormEvent) {
+    //     e.preventDefault();
+    //     const clean = filename.trim();
+    //     if (!clean || !project) return;
 
-        const parsedSize = Math.max(1, Number(sizeKb) || 1);
-        onAddFile(project.slug, clean, parsedSize);
-        setFilename("");
-        setSizeKb("12");
-    }
+    //     const parsedSize = Math.max(1, Number(sizeKb) || 1);
+    //     onAddFile(project.slug, clean, parsedSize);
+    //     setFilename("");
+    //     setSizeKb("12");
+    // }
 
     function handleRemoveProject() {
         if (!project) return;
-        onDeleteProject(project.slug);
+        onDeleteProject(project.id);
         navigate("/");
     }
 
@@ -72,7 +72,7 @@ export default function ProjectDetails({projects, onAddFile, onRemoveFile, onDel
         </button>
       </div>
 
-      <div className="border p-4 space-y-3">
+      {/* <div className="border p-4 space-y-3">
         <h3 className="font-bold">Файли у картці проєкту</h3>
 
         <form onSubmit={handleAdd} className="flex flex-wrap gap-2">
@@ -129,7 +129,7 @@ export default function ProjectDetails({projects, onAddFile, onRemoveFile, onDel
             )}
           </tbody>
         </table>
-      </div>
+      </div> */}
     </div>
     )
 }

@@ -3,7 +3,7 @@ import type { ProjectRecord } from "../types/project";
 
 interface ProjectCardProps {
     project: ProjectRecord,
-    onDelete: (slug: string) => void
+    onDelete: (id: number) => void
 }
 
 export default function ProjectCard({project, onDelete} : ProjectCardProps) {
@@ -19,7 +19,7 @@ export default function ProjectCard({project, onDelete} : ProjectCardProps) {
 
         <div className="text-sm flex flex-wrap gap-4">
             <span>Оновлено: {project.updatedAt}</span>
-            <span>Файлів: {project.items.length}</span>
+            {/* <span>Файлів: {project.items.length}</span> */}
         </div>
 
         <div className="flex gap-2 pt-1">
@@ -28,7 +28,7 @@ export default function ProjectCard({project, onDelete} : ProjectCardProps) {
             </Link>
             <button
             type="button"
-            onClick={() => onDelete(project.slug)}
+            onClick={() => onDelete(project.id)}
             className="border px-3 py-1 text-sm"
             >
             Видалити

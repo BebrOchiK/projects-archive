@@ -1,0 +1,47 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: archive-db
+    environment:
+      POSTGRES_DB: archive_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_password
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d archive_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - archive-net
+  
+  backend:
+    build: ./backend
+    container_name: archive-aspnet-backend
+    environment:
+      ConnectionStrings__DefaultConnection: "Host=db;Port=5432;Database=archive_db;Username=postgres;Password=postgres_password"
+    ports:
+      - "5000:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - archive-net
+
+  frontend:
+    build: .
+    container_name: archive-react-frontend
+    ports: 
+      - "8080:80"
+    depends_on:
+      - backend
+    networks:
+      - archive-net
+
+volumes:
+  pgdata:
+
+networks:
+  archive-net:
+    driver: bridge

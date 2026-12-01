@@ -4,8 +4,8 @@ import ProjectCard from "../components/ProjectCard";
 
 interface ProjectListProps {
     projects: ProjectRecord[],
-    onAddProject: (project: ProjectRecord) => void,
-    onDeleteProject: (slug: string) => void,
+    onAddProject: (project: Omit<ProjectRecord, "id">) => void,
+    onDeleteProject: (id: number) => void,
 }
 
 const CATEGORIES: ProjectCategory[] = ["Specs", "Design", "Reports", "Other"];
@@ -46,14 +46,14 @@ export default function ProjectsList({projects, onAddProject, onDeleteProject} :
         const baseSlug = cleanTitle.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
         const slug = `${baseSlug || "project"}-${Date.now().toString().slice(-4)}`;
 
-        const newProject: ProjectRecord = {
+        const newProject: Omit<ProjectRecord, "id"> = {
             slug,
             title: cleanTitle,
             category: newCategory,
             updatedAt: new Date().toISOString().slice(0, 10),
             summary: summary,
             owner: owner,
-            items: []
+            // items: []
         };
 
         onAddProject(newProject);
