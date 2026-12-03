@@ -63,40 +63,40 @@ export default function ProjectsList({projects, onAddProject, onDeleteProject} :
 
     return(
         <div className="space-y-5">
-            <form onSubmit={handleCreate} className="border p-3 flex flex-wrap gap-2">
-                <input className="border px-2 py-1" placeholder="Назва" value={title} onChange={(e) => setTitle(e.target.value)}/>
-                <select className="border px-2 py-1" onChange={(e) => setNewCategory(e.target.value as ProjectCategory)}>
+            <form onSubmit={handleCreate} className="border p-3 grid grid-cols-2 gap-2 border-slate-400/80 rounded-xl bg-white/90 px-5 py-4">
+                <input className="border px-2 py-1 border-slate-400/80 rounded-xl outline-none transition-colors duration-200 hover:border-blue-500 focus:border-blue-600" placeholder="Назва" value={title} onChange={(e) => setTitle(e.target.value)}/>
+                <select className="border px-2 py-1 border-slate-400/80 rounded-xl outline-none transition-colors duration-200 hover:border-blue-500 focus:border-blue-600" onChange={(e) => setNewCategory(e.target.value as ProjectCategory)}>
                     {CATEGORIES.map(c => (
                         <option key={c} value={c}>{c}</option>
                     ))}
                 </select>
                 <input
-                    className="border px-2 py-1"
+                    className="border px-2 py-1 border-slate-400/80 rounded-xl outline-none transition-colors duration-200 hover:border-blue-500 focus:border-blue-600"
                     placeholder="Короткий опис"
                     value={summary}
                     onChange={(e) => setSummary(e.target.value)}/>
                 <input
-                    className="border px-2 py-1"
+                    className="border px-2 py-1 border-slate-400/80 rounded-xl outline-none transition-colors duration-200 hover:border-blue-500 focus:border-blue-600"
                     placeholder="Відповідальний"
                     value={owner}
                     onChange={(e) => setOwner(e.target.value)}/>
-                <button type="submit" className="border px-3 py-1">
+                <button type="submit" className="border px-3 py-1 col-span-2 border-green-300/80 bg-green-200/20 rounded-xl outline-none transition-colors duration-200 hover:border-green-500 focus:border-green-600">
                     Додати проєкт
                 </button>
             </form>
             <div className="flex flex-wrap gap-2">
-                <input className="border px-2 py-1" placeholder="Пошук" value={search} onChange={(e) => setSearch(e.target.value)}/>
-                <select className="border px-2 py-1" onChange={(e) => setCategory(e.target.value as ProjectCategory)}>
+                <input className="border px-2 py-1 border px-2 py-1 border-slate-400/80 rounded-xl outline-none transition-colors duration-200 hover:border-blue-500 focus:border-blue-600" placeholder="Пошук" value={search} onChange={(e) => setSearch(e.target.value)}/>
+                <select className="border px-2 py-1 border px-2 py-1 border-slate-400/80 rounded-xl outline-none transition-colors duration-200 hover:border-blue-500 focus:border-blue-600" onChange={(e) => setCategory(e.target.value as ProjectCategory)}>
                     <option value="all">Всі</option>
                     {CATEGORIES.map(c => (
                         <option key={c} value={c}>{c}</option>
                     ))}
                 </select>
-                <select className="border px-2 py-1" onChange={(e) => setSortBy(e.target.value as "date" | "name")}>
+                <select className="border px-2 py-1 border px-2 py-1 border-slate-400/80 rounded-xl outline-none transition-colors duration-200 hover:border-blue-500 focus:border-blue-600" onChange={(e) => setSortBy(e.target.value as "date" | "name")}>
                     <option value="date">Дата</option>
                     <option value="name">Ім'я</option>
                 </select>
-                <select className="border px-2 py-1" onChange={(e) => setOrder(e.target.value as "asc" | "desc")}>
+                <select className="border px-2 py-1 border px-2 py-1 border-slate-400/80 rounded-xl outline-none transition-colors duration-200 hover:border-blue-500 focus:border-blue-600" onChange={(e) => setOrder(e.target.value as "asc" | "desc")}>
                     <option value="asc">За зростанням</option>
                     <option value="desc">За спаданням</option>
                 </select>
@@ -106,7 +106,7 @@ export default function ProjectsList({projects, onAddProject, onDeleteProject} :
                 <ProjectCard key={p.slug} project={p} onDelete={onDeleteProject}/>
             ))}
             {filteredProjects.length === 0 && (
-                <p className="border p-3">Нічого не знайдено.</p>
+                <p className="border p-3 border px-2 py-1 border-red-400/80 bg-red-200/40 rounded-xl">Нічого не знайдено.</p>
             )}
         </div>
     )

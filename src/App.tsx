@@ -32,6 +32,15 @@ function App() {
     }
   }
 
+  async function handleUpdateProject(id: number, updated: Omit<ProjectRecord, 'id' | 'slug' | 'updatedAt'>) {
+    const res = await fetch(`/api/projects/${id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(updated)
+    })
+    if (res.ok) await loadProjects();
+  }
+
   async function handleDeleteProject(id: number) {
     const res = await fetch(`/api/projects/${id}`, { method: 'DELETE' });
     if (res.ok) {
@@ -75,13 +84,20 @@ function App() {
 
   return (
     <BrowserRouter>
-      <div className="max-w-3xl mx-auto my-8 px-4 font-sans space-y-5">
-        <header className="border-b pb-3 flex items-center justify-between">
-          <Link to="/" className="text-2xl font-bold">
-            PROJECT ARCHIVE
-          </Link>
-          <span className="text-sm">Проєктів: {projects.length}</span>
-        </header>
+      <div className="max-w-3xl mx-auto my-8 font-sans space-y-5 ">
+        <header className="rounded-xl border border-slate-400/80 bg-white/90 px-5 py-4 flex items-center justify-between gap-4 ">
+            <div>
+              <Link
+                to="/"
+                className="text-2xl font-bold tracking-tight bg-gradient-to-r from-purple-600 to-blue-500 bg-clip-text text-transparent"
+              >
+                PROJECT ARCHIVE
+              </Link>
+            </div>
+            <span className="rounded-full border border-indigo-200 bg-indigo-50 text-indigo-700 px-3.5 py-1 text-sm font-medium">
+              Проєктів: {projects.length}
+            </span>
+          </header>
 
         <Routes>
           <Route
@@ -101,6 +117,7 @@ function App() {
                 projects={projects}
                 // onAddFile={handleAddFile}
                 // onRemoveFile={handleRemoveFile}
+                onUpdateProject={handleUpdateProject}
                 onDeleteProject={handleDeleteProject}
               />
             }

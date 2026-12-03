@@ -77,4 +77,20 @@ app.MapDelete("/api/projects/{id:int}", async (AppDbContext db, int id) =>
     return Results.NoContent();
 });
 
+app.MapPut("/api/projects/{id:int}", async (AppDbContext db, int id, ProjectItem updated) =>
+{
+   if (string.IsNullOrEmpty(updated.Title)) return Results.BadRequest(new {error = "Title is required"});
+    var entity = await db.Projects.FindAsync(id);
+    if (entity is null) return Results.NotFound();
+
+    entity.Title = updated.Title;
+    entity.Category = string.IsNullOrWhiteSpace(updated.Category) ? entity.Category : updated.Category.Trim();
+    entity.Summary = updated.Summary.Trim();
+    entity.Owner = string.IsNullOrWhiteSpace(updated.Owner) ? entity.Owner : updated.Owner.Trim();
+    entity.UpdatedAt = DateTime.UtcNow;
+
+    await db.SaveChangesAsync();
+    return Results.Ok(entity);
+});
+
 app.Run();
